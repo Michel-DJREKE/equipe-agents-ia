@@ -1,0 +1,10 @@
+# Journal des actions des agents
+
+Format : `AAAA-MM-JJ HH:MM | agent | action | fichiers | validé par l'utilisateur : oui/non`
+
+2026-12-19 | Michel-DJREKE (installation) | Création de l'équipe de 16 agents, règles, workflows et guide | .roomodes, .roo/, .github/, AGENTS-GUIDE.md | oui
+2026-12-19 22:20 | redacteur | Création du README.md du projet | [`README.md`](README.md) | oui
+2026-12-19 22:25 | expert-securite | Réalisation de l'audit de sécurité rapide | [`docs/audits/securite/2026-12-19-audit-rapide.md`](docs/audits/securite/2026-12-19-audit-rapide.md) | oui
+2026-12-19 22:35 | Michel-DJREKE (maintenance) | Z.ai : entrypoint passé en International API (clé toujours refusée, 401) ; profil default passé sur gemini-flash-lite-latest ; indexation désactivée ; auto-approbation Lecture/Écriture/Sous-tâches/Mode ; tests automatiques ajoutés ; tâche test validée | scripts/tests/config.test.mjs, AGENTS-GUIDE.md | oui
+2026-12-19 22:41 | Michel-DJREKE (maintenance) | Z.ai validé dans Roo : profil zai (International API, glm-4.7-flash) répond, coût 0 | — | oui
+2026-12-19 22:50 | Michel-DJREKE (maintenance) | Ajout de 17 skills métier (.roo/skills/), un ou plusieurs par agent ; test de conformité ajouté ; skills visibles dans Roo (Workspace Skills) | .roo/skills/, scripts/tests/config.test.mjs, AGENTS-GUIDE.md | oui

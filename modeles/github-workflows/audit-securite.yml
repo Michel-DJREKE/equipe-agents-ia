@@ -1,0 +1,64 @@
+# Audit de sécurité hebdomadaire : dépendances vulnérables + secrets oubliés.
+# Résultat : une issue « Audit sécurité » + le rapport en artefact. Aucune modification du code.
+name: Audit sécurité (hebdo)
+
+on:
+  schedule:
+    - cron: "0 5 * * 1" # chaque lundi à 05:00 UTC
+  workflow_dispatch: {} # lancement manuel possible depuis l'onglet Actions
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tout l'historique, pour chercher les secrets dans les anciens commits
+
+      - uses: actions/setup-node@v4
+        if: hashFiles('package-lock.json') != ''
+        with:
+          node-version: 22
+
+      - name: Dépendances vulnérables (npm audit)
+        if: hashFiles('package-lock.json') != ''
+        run: |
+          npm audit --omit=dev > npm-audit.txt 2>&1 || true
+          echo "## npm audit (production)" >> rapport.md
+          echo '```' >> rapport.md
+          tail -n 60 npm-audit.txt >> rapport.md
+          echo '```' >> rapport.md
+
+      - name: Secrets oubliés (gitleaks)
+        run: |
+          curl -sSfL -o gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git --redact --no-banner --report-format json --report-path gitleaks.json . || true
+          COUNT=$(python3 -c "import json;print(len(json.load(open('gitleaks.json'))))" 2>/dev/null || echo "?")
+          echo "## gitleaks : $COUNT secret(s) potentiel(s) (valeurs masquées)" >> rapport.md
+          python3 - <<'PY' >> rapport.md || true
+          import json
+          for f in json.load(open('gitleaks.json'))[:30]:
+              print(f"- {f['File']}:{f['StartLine']} — règle {f['RuleID']} — commit {f['Commit'][:8]}")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit-securite
+          path: |
+            rapport.md
+            npm-audit.txt
+          if-no-files-found: ignore
+
+      - name: Publier le rapport dans une issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f rapport.md ] || echo "Rien à analyser." > rapport.md
+          gh issue create --title "Audit sécurité du $(date +%F)" --body-file rapport.md --label audit 2>/dev/null \
+            || gh issue create --title "Audit sécurité du $(date +%F)" --body-file rapport.md

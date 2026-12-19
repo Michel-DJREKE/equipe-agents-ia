@@ -1,0 +1,8 @@
+# Fichiers que les agents ne doivent jamais lire
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+node_modules/

@@ -1,0 +1,48 @@
+# Veille mensuelle assistée par IA (modèle gratuit Gemini).
+# Le résultat est une PULL REQUEST qui ne touche QUE propositions/veille/ : vous la lisez, cochez ce que
+# vous validez, puis demandez au Prompt engineer d'appliquer. Rien n'est appliqué automatiquement.
+# Prérequis : secret GEMINI_API_KEY (Settings > Secrets and variables > Actions > Secrets).
+# Option : variable GEMINI_MODEL (par défaut gemini-flash-latest).
+name: Veille IA (mensuelle)
+
+on:
+  schedule:
+    - cron: "0 7 1 * *" # le 1er de chaque mois à 07:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Dépendances en retard (contexte pour la veille)
+        if: hashFiles('package-lock.json') != ''
+        run: npm outdated --json > outdated.json || true
+
+      - name: Rédiger la proposition de veille
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "Secret GEMINI_API_KEY absent : veille ignorée."; exit 0; fi
+          node scripts/veille-ia.mjs
+
+      - name: Ouvrir une PR à valider
+        uses: peter-evans/create-pull-request@v7
+        with:
+          add-paths: propositions/veille/*.md
+          branch: veille/auto
+          title: "Veille du mois : propositions à valider"
+          commit-message: "Veille : propositions de mise à jour des agents (à valider)"
+          body: |
+            Propositions générées par un modèle gratuit : **à relire avant toute application**.
+            Cochez les propositions validées, fusionnez, puis demandez au mode Prompt engineer de les appliquer.

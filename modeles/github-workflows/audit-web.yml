@@ -1,0 +1,48 @@
+# Audit performance + SEO + accessibilité hebdomadaire avec Lighthouse.
+# Prérequis : variable de dépôt SITE_URL (Settings > Secrets and variables > Actions > Variables),
+# par exemple https://mon-site.vercel.app — sinon le job est ignoré.
+name: Audit web Lighthouse (hebdo)
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # chaque lundi à 06:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  lighthouse:
+    if: vars.SITE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lighthouse (mobile)
+        id: lh
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: ${{ vars.SITE_URL }}
+          uploadArtifacts: true
+          temporaryPublicStorage: false
+
+      - name: Résumé des scores dans une issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MANIFEST: ${{ steps.lh.outputs.manifest }}
+        run: |
+          python3 - <<'PY' > rapport.md
+          import json, os
+          runs = json.loads(os.environ.get("MANIFEST") or "[]")
+          print("| URL | Performance | Accessibilité | Bonnes pratiques | SEO |")
+          print("|---|---|---|---|---|")
+          for r in runs:
+              s = r.get("summary", {})
+              f = lambda k: round(s.get(k, 0) * 100)
+              print(f"| {r['url']} | {f('performance')} | {f('accessibility')} | {f('best-practices')} | {f('seo')} |")
+          print("\nRapport complet : artefact « lighthouse-results » de ce run. "
+                "Demandez à l'agent Expert performance ou Expert SEO de l'analyser.")
+          PY
+          gh issue create --title "Audit web du $(date +%F)" --body-file rapport.md
