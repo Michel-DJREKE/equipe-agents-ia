@@ -72,14 +72,32 @@ dépannage).
 > communautaire et lit exactement les mêmes fichiers (`.roomodes`, `.roo/`). Les tests de bout en
 > bout de ce dépôt ont été faits avec Roo Code 3.54 (décembre 2026).
 
-**Fournisseurs gratuits conseillés** (vous créez vous-même vos comptes et vos clés) :
+**Fournisseurs gratuits conseillés** (vous créez vous-même vos comptes et vos clés ; une seule
+clé suffit pour commencer, deux évitent d'être bloqué quand un quota est atteint) :
 
-| Profil | Fournisseur dans l'extension | Clé | Modèle | Remarque |
+| Profil (nom libre) | Fournisseur dans l'extension | Où créer la clé | Modèle | Remarque |
 |---|---|---|---|---|
-| `zai` | Z AI — *Entrypoint* **International API** | https://z.ai (page API Keys) | `glm-4.7-flash` | Gratuit. Ne choisissez pas « International Coding » (forfait payant) : erreur 401 |
-| `default` | Google Gemini | https://aistudio.google.com/apikey | `gemini-flash-lite-latest` | Gratuit ; `gemini-flash-latest` est limité à ~20 requêtes/jour |
-| `zai-secours` (ou `default` sans clé Gemini) | Z AI — **International API** (même clé que `zai`) | — | `glm-4.5-flash` | Gratuit ; à utiliser quand `glm-4.7-flash` est surchargé (erreur 429) |
-| `openrouter` | OpenRouter | https://openrouter.ai/settings/keys | un modèle `:free` | ~50 requêtes/jour gratuites |
+| `zai` | **Z AI**, *Entrypoint* **International API** | https://z.ai | `glm-4.7-flash` | Gratuit. Surtout pas « International Coding » (forfait payant → erreur 401) |
+| `zai-secours` | **Z AI**, *Entrypoint* **International API** (même clé) | — | `glm-4.5-flash` | Gratuit ; quand `glm-4.7-flash` est surchargé (erreur 429) |
+| `gemini` | **Google Gemini** | https://aistudio.google.com/apikey | `gemini-flash-lite-latest` | Gratuit ; évitez `gemini-flash-latest` (~20 requêtes/jour) et les modèles `pro` (payants) |
+| `openrouter` | **OpenRouter** | https://openrouter.ai/settings/keys | un modèle finissant par `:free` | ~50 requêtes/jour gratuites |
+
+### Créer ses clés pas à pas
+Une clé API est un mot de passe qui permet à l'extension d'utiliser un modèle d'IA en votre nom.
+**Ne la partagez jamais** (ni dans un fichier du projet, ni dans un message, ni dans le chat des
+agents) ; si elle a fuité, supprimez-la sur le site du fournisseur et créez-en une autre.
+
+- **Z.ai (GLM)** : créez un compte sur https://z.ai → ouvrez la plateforme API (menu du compte)
+  → page **API Keys** → **Create a new API key** → copiez la clé (elle ne sera plus affichée en
+  entier). Aucune carte bancaire n'est nécessaire pour les modèles `-flash`.
+- **Google Gemini** : connectez-vous avec un compte Google sur https://aistudio.google.com/apikey
+  → **Create API key** (acceptez la création d'un projet si on vous le propose) → copiez la clé
+  (elle commence par `AIza`). N'activez pas la facturation si vous voulez rester gratuit.
+- **OpenRouter** : créez un compte sur https://openrouter.ai → **Keys** → **Create Key** → copiez.
+  Dans l'extension, cherchez « free » dans la liste des modèles.
+
+Les interfaces de ces sites changent de temps en temps : si un bouton porte un autre nom,
+cherchez la rubrique « API Keys » ou « Clés API ».
 
 ⚠️ Les offres gratuites ont des **quotas** et certains fournisseurs peuvent utiliser vos
 échanges pour entraîner leurs modèles : n'y mettez pas de données confidentielles. Une tâche
@@ -92,21 +110,29 @@ d'équipe consomme 5 à 15 requêtes d'environ 20 000 tokens chacune.
 ### Étape 1 — Récupérer le modèle (une seule fois)
 ```bash
 git clone https://github.com/Michel-DJREKE/equipe-agents-ia.git
+cd equipe-agents-ia
 ```
-Vous pouvez aussi cliquer sur **« Use this template »** sur GitHub pour créer votre propre copie.
+**Sans Git** : sur la page GitHub du dépôt, bouton vert **Code → Download ZIP**, puis
+décompressez le dossier. Vous pouvez aussi cliquer sur **« Use this template »** pour créer
+votre propre copie sur GitHub.
 
 ### Étape 2 — Installer l'extension et brancher un modèle (une seule fois)
 1. VS Code → Extensions (`Ctrl+Maj+X`) → installez **Zoo Code**.
-2. Cliquez sur l'icône de l'extension dans la barre de gauche → ⚙️ → **Providers**.
-3. Créez un profil (bouton **+**), choisissez le fournisseur, collez **votre** clé, choisissez
-   le modèle (tableau ci-dessus) → **Save**. Les clés restent dans le stockage sécurisé de VS
-   Code, jamais dans le projet.
-4. Réglages conseillés (vitesse et économie de quota) : désactivez **Codebase Indexing**
+2. Cliquez sur l'icône de l'extension dans la barre de gauche → ⚙️ (Settings) → **Providers**.
+3. Un profil `default` existe déjà : choisissez son **API Provider**, collez **votre** clé dans
+   le champ « API Key », choisissez le modèle (tableau ci-dessus) → **Save**.
+4. Pour un deuxième fournisseur : bouton **+** à côté de « Configuration Profile », donnez un nom
+   (ex. `zai`), puis même chose → **Save**.
+5. Les clés restent dans le stockage sécurisé de VS Code, jamais dans les fichiers du projet.
+6. Réglages conseillés (vitesse et économie de quota) : désactivez **Codebase Indexing**
    (icône base de données sous le chat) ; dans **Auto-approve**, cochez Read, Write, Subtasks et
-   Mode ; laissez **Execute** décoché.
+   Mode ; laissez **Execute** décoché (les agents vous demanderont avant toute commande).
+7. **Vérifiez la clé** : revenez au chat, écrivez « Bonjour, réponds en une phrase » et envoyez.
+   Une réponse = c'est branché. Une erreur 401/400 = clé ou *Entrypoint* incorrect (voir
+   [Dépannage](AGENTS-GUIDE.md#dépannage)).
 
 ### Étape 3 — Installer l'équipe dans votre projet
-Depuis le dossier du modèle cloné :
+Ouvrez un terminal **dans le dossier du modèle** (`equipe-agents-ia`), puis :
 
 **Windows (PowerShell)**
 ```powershell
@@ -142,7 +168,9 @@ automatiquement par l'extension dès que le dossier du projet contient `.roomode
 2. **Fichier → Ouvrir le dossier…** dans VS Code.
 3. Cliquez sur l'icône **Zoo Code** (barre de gauche).
 4. En bas du chat, choisissez le mode **🧭 Orchestrateur (chef de projet)** et votre profil de
-   modèle (`zai` ou `default`).
+   modèle (ex. `zai`). ⚠️ La liste contient aussi les modes intégrés de l'extension (*Code*,
+   *Architect*, *Ask*, *Debug*, *Orchestrator* en anglais) : ce ne sont **pas** les agents de
+   l'équipe. Les nôtres ont un nom en français, comme « Orchestrateur (chef de projet) ».
 5. Décrivez votre projet, par exemple :
    > Nouveau projet : une application web de prise de rendez-vous pour un salon de coiffure à
    > Abidjan. Public : clients sur mobile. Contraintes : gratuit à héberger, en français,
