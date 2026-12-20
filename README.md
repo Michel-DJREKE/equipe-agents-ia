@@ -78,6 +78,7 @@ dépannage).
 |---|---|---|---|---|
 | `zai` | Z AI — *Entrypoint* **International API** | https://z.ai (page API Keys) | `glm-4.7-flash` | Gratuit. Ne choisissez pas « International Coding » (forfait payant) : erreur 401 |
 | `default` | Google Gemini | https://aistudio.google.com/apikey | `gemini-flash-lite-latest` | Gratuit ; `gemini-flash-latest` est limité à ~20 requêtes/jour |
+| `zai-secours` (ou `default` sans clé Gemini) | Z AI — **International API** (même clé que `zai`) | — | `glm-4.5-flash` | Gratuit ; à utiliser quand `glm-4.7-flash` est surchargé (erreur 429) |
 | `openrouter` | OpenRouter | https://openrouter.ai/settings/keys | un modèle `:free` | ~50 requêtes/jour gratuites |
 
 ⚠️ Les offres gratuites ont des **quotas** et certains fournisseurs peuvent utiliser vos

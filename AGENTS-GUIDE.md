@@ -294,6 +294,14 @@ pas, rechargez la fenêtre (Ctrl+Maj+P → « Developer: Reload Window »).
 - **Erreur 429** : quota épuisé → changez de profil de modèle. Le quota Gemini se recharge vers
   09:00 (heure de Paris) ; le message d'erreur indique le délai exact (« retry in … »).
 - **Z.ai validé le 19/12/2026 22:40** (profil `zai`, International API, `glm-4.7-flash`, coût 0).
+- **Erreur 429 « service may be temporarily overloaded » (Z.ai)** : le modèle gratuit
+  `glm-4.7-flash` est saturé. Passez sur un profil Z.ai réglé sur `glm-4.5-flash` (gratuit,
+  testé le 19/12/2026 23:15), ou attendez quelques minutes.
+- **Erreur 400 « API_KEY_INVALID » (Gemini)** : la clé enregistrée n'est plus valide. Recollez une
+  clé de https://aistudio.google.com/apikey dans le profil concerné, puis **Save**.
+- **La tâche part en mode « Code »** (mode intégré de l'extension, hors équipe) : l'agent a demandé
+  à changer de mode et l'auto-approbation « Mode » l'a accepté. Revenez sur **Orchestrateur (chef
+  de projet)** ; un vrai projet se travaille dans son propre dossier (voir § 8).
 - **Erreur 401 « token expired or incorrect » (Z.ai)** : 1) dans ⚙️ → Providers → profil `zai`,
   « Z AI Entrypoint » doit être **International API** (`api.z.ai/api/paas/v4`) et non
   « International Coding » (réservé au forfait payant) ; 2) si l'erreur persiste, la clé elle-même
