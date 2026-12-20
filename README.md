@@ -15,7 +15,8 @@ Vous validez les étapes importantes.
 - **Encadré** : chaque agent ne peut modifier que ses fichiers (droits appliqués par l'extension),
   aucun déploiement, suppression ou commande sans votre accord, aucun secret dans le dépôt.
 - **Traçable** : journal des actions, registre des décisions, liste des tâches.
-- **Testé** : 35 tests automatiques vérifient agents, droits, skills et workflows.
+- **Configuration en un double-clic** : un assistant installe, branche vos clés et teste l'équipe.
+- **Testé** : 37 tests automatiques vérifient agents, droits, skills, workflows et assistant.
 
 ---
 
@@ -107,6 +108,29 @@ d'équipe consomme 5 à 15 requêtes d'environ 20 000 tokens chacune.
 
 ## 3. Installation (5 minutes)
 
+### ⚡ La voie rapide : un double-clic
+1. Installez **VS Code**, puis téléchargez ce dépôt (**Code → Download ZIP**, décompressez) ou
+   clonez-le.
+2. Double-cliquez sur **`CONFIGURER.cmd`** (Windows) ou **`CONFIGURER.command`** (macOS ; sous
+   Linux : `bash scripts/configurer.sh`).
+3. Laissez-vous guider. L'assistant :
+   - installe l'extension **Zoo Code** si elle manque (avec votre accord) ;
+   - installe l'équipe dans le dossier de projet de votre choix ;
+   - **ouvre les pages où créer vos clés** Z.ai et Gemini ; vous créez la clé, la collez
+     (saisie masquée) et il **vérifie qu'elle fonctionne** ;
+   - règle tout dans l'extension : profils `zai`, `zai-secours`, `gemini`, mode Orchestrateur,
+     auto-approbation (sauf les commandes), indexation désactivée ;
+   - ouvre VS Code sur votre projet et copie un **message de test** à coller dans le chat.
+
+> 🔐 Les clés transitent par un fichier temporaire de votre dossier personnel, **supprimé dès que
+> l'extension les a importées** dans le coffre sécurisé de VS Code ; elles ne sont jamais
+> écrites dans le projet. Windows peut afficher « Windows a protégé votre ordinateur » pour un
+> script téléchargé : *Informations complémentaires → Exécuter quand même*, après avoir lu le
+> script si vous le souhaitez (`scripts/configurer.ps1`). Sur macOS, si le fichier est bloqué :
+> clic droit sur `CONFIGURER.command` → **Ouvrir**.
+
+Vous préférez tout faire à la main ? Suivez les étapes 1 à 4 ci-dessous.
+
 ### Étape 1 — Récupérer le modèle (une seule fois)
 ```bash
 git clone https://github.com/Michel-DJREKE/equipe-agents-ia.git
@@ -154,7 +178,7 @@ GitHub — ajoute les audits automatiques. **Il n'écrase aucun fichier existant
 npm install
 npm test
 ```
-Résultat attendu : `# pass 35`, `# fail 0`.
+Résultat attendu : `# pass 37`, `# fail 0`.
 
 ---
 
@@ -220,6 +244,8 @@ AGENTS-GUIDE.md            Guide utilisateur complet
 journal/                   JOURNAL (actions), DECISIONS, TACHES
 docs/                      Livrables : plans, specs, architecture, design, qa, audits, rapports
 propositions/veille/       Propositions d'amélioration du Veilleur (à valider)
+CONFIGURER.cmd|.command    Assistant de configuration en un double-clic (Windows / macOS)
+scripts/configurer.ps1|.sh Code de l'assistant (extension, équipe, clés, réglages, test)
 scripts/installer.ps1|.sh  Installe l'équipe dans un projet
 scripts/tests/             Tests de la configuration (node --test)
 scripts/veille-ia.mjs      Veille mensuelle automatique (GitHub Actions + Gemini)

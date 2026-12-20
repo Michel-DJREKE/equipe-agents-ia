@@ -147,3 +147,26 @@ test("skills : format valide et chaque agent en a au moins un", () => {
   }
   for (const s of slugs) assert.ok(couverts.has(s), `aucun skill pour ${s}`);
 });
+
+test("assistant de configuration : lanceurs et scripts présents, réglages sûrs", () => {
+  for (const f of ["CONFIGURER.cmd", "CONFIGURER.command", "scripts/configurer.ps1", "scripts/configurer.sh"]) {
+    assert.ok(fs.existsSync(path.join(racine, f)), `${f} manquant`);
+  }
+  const ps1 = fs.readFileSync(path.join(racine, "scripts/configurer.ps1"));
+  assert.deepEqual([...ps1.subarray(0, 3)], [0xef, 0xbb, 0xbf], "configurer.ps1 doit être en UTF-8 avec BOM (PowerShell 5.1)");
+  assert.match(lire("CONFIGURER.cmd"), /scripts\\configurer\.ps1/);
+  assert.match(lire("CONFIGURER.command"), /scripts\/configurer\.sh/);
+  for (const f of ["scripts/configurer.ps1", "scripts/configurer.sh"]) {
+    const t = lire(f);
+    assert.match(t, /alwaysAllowExecute["\\]*\s*[=:]\s*\\?"?\$?false/i, `${f} : les commandes doivent rester soumises à accord`);
+    assert.match(t, /international_api/, `${f} : Z.ai doit utiliser l'International API (gratuite)`);
+    assert.match(t, /autoImportSettingsPath/, `${f} : import automatique attendu`);
+    assert.match(t, /equipe-agents-ia-temp/, `${f} : le réglage temporaire doit être marqué pour être retiré`);
+    assert.doesNotMatch(t, /gemini-[\w.-]*pro|international_coding/i, `${f} : aucun modèle ou forfait payant`);
+  }
+});
+
+test("assistant de configuration : script bash syntaxiquement valide", (t) => {
+  try { execFileSync("bash", ["--version"], { stdio: "ignore" }); } catch { return t.skip("bash absent"); }
+  execFileSync("bash", ["-n", path.join(racine, "scripts/configurer.sh")]);
+});
