@@ -178,7 +178,7 @@ GitHub — ajoute les audits automatiques. **Il n'écrase aucun fichier existant
 npm install
 npm test
 ```
-Résultat attendu : `# pass 37`, `# fail 0`.
+Résultat attendu : `# fail 0` (37 tests ; celui du script bash est ignoré si bash est absent).
 
 ---
 
