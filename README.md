@@ -16,7 +16,7 @@ Vous validez les étapes importantes.
   aucun déploiement, suppression ou commande sans votre accord, aucun secret dans le dépôt.
 - **Traçable** : journal des actions, registre des décisions, liste des tâches.
 - **Configuration en un double-clic** : un assistant installe, branche vos clés et teste l'équipe.
-- **Testé** : 61 tests automatiques vérifient agents, droits, skills, workflows et assistant.
+- **Testé** : 62 tests automatiques vérifient agents, droits, skills, workflows et assistant.
 
 ---
 
@@ -178,7 +178,7 @@ GitHub — ajoute les audits automatiques. **Il n'écrase aucun fichier existant
 npm install
 npm test
 ```
-Résultat attendu : `# fail 0` (61 tests ; celui du script bash est ignoré si bash est absent).
+Résultat attendu : `# fail 0` (62 tests ; celui du script bash est ignoré si bash est absent).
 
 ---
 
@@ -225,6 +225,12 @@ coordonner ces travaux entre spécialistes.
 **Soyons honnêtes sur les limites :**
 - Les modèles gratuits sont plus petits que les meilleurs modèles payants : ils se trompent
   parfois, surtout sur de gros projets. **Relisez les livrables** et testez avant de publier.
+- **Retour d'expérience réel (décembre 2026, site vitrine 3D Next.js + Three.js)** : avec
+  `glm-4.7-flash`, l'équipe a bien cadré le projet (architecture, ADR, plan en 6 lots, charte
+  graphique), mais le code produit en 2 jours ne démarrait pas et a dû être réécrit. Conseil :
+  gardez les modèles gratuits pour le cadrage, la documentation, les audits et les petites
+  tâches de code ; pour un développement complexe, utilisez un modèle plus puissant sur les
+  profils des développeurs, ou faites relire et compléter le code par un humain.
 - Les quotas gratuits s'épuisent : alternez les profils, découpez les gros projets.
 - Les agents ne publient pas sur les stores, ne paient rien, ne créent pas de comptes et ne
   déploient pas sans votre accord explicite.

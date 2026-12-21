@@ -273,7 +273,7 @@ l'Orchestrateur a délégué au Rédacteur, à l'Expert sécurité puis au Secr�
 ```
 node --test scripts/tests/config.test.mjs
 ```
-61 vérifications : 17 modes valides, 17 skills conformes, fichiers de méthode présents, droits d'écriture de chaque
+62 vérifications : 17 modes valides, 17 skills conformes, fichiers de méthode présents, droits d'écriture de chaque
 agent (ce qu'il peut et ne peut pas modifier), workflows GitHub valides, aucun secret en clair.
 
 ---
@@ -289,6 +289,15 @@ clés API sont déjà enregistrées dans l'extension : rien à refaire. Si les m
 pas, rechargez la fenêtre (Ctrl+Maj+P → « Developer: Reload Window »).
 
 ## Dépannage
+- **Les agents continuent après « Stop »** : arrêter une sous-tâche rend la main à l'agent
+  parent (souvent l'Orchestrateur), qui reprend et lance la suite. Pour tout arrêter, cliquez
+  aussi sur Stop dans la tâche parente (lien « Parent task » en haut du panneau).
+- **Fichiers corrompus (chaque ligne entre guillemets, accents abîmés)** : l'agent a écrit les
+  fichiers avec des commandes `echo` au lieu de l'outil d'écriture. C'est désormais interdit
+  par les garde-fous ; si cela arrive encore, arrêtez la tâche et faites réécrire le fichier.
+- **Un lot « terminé » mais le site ne démarre pas** : lancez `npm install` puis
+  `npm run build` dans le dossier du projet ; l'Orchestrateur doit exiger ce contrôle avant de
+  valider un lot de code.
 - **Les modes n'apparaissent pas** : vérifiez que `.roomodes` est à la racine du dossier ouvert,
   puis rechargez la fenêtre. Une erreur de syntaxe s'affiche dans une notification de Zoo.
 - **Erreur 429** : quota épuisé → changez de profil de modèle. Le quota Gemini se recharge vers

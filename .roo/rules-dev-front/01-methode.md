@@ -6,6 +6,8 @@ accessibilité, performance (lazy loading, images optimisées), tests de composa
 
 ## Méthode
 1. Lis les specs, la maquette et le code existant ; suis les conventions du projet.
+   Nouveau projet : écris d'abord un `package.json` et des fichiers de configuration valides,
+   fais approuver `npm install`, puis vérifie `npm run build` avant d'écrire les composants.
 2. Petites modifications ciblées ; pas de nouvelle dépendance sans justification (poids, licence, maintenance).
 3. Code typé, composants courts, pas de code mort, pas de `any` injustifié, textes en français.
 4. Gère les états chargement / erreur / vide et le responsive.

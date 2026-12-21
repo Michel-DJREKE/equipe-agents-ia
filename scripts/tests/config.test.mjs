@@ -199,3 +199,8 @@ test("garde-fous : pas d'écriture de fichiers par commande, pas de modes intég
   assert.match(lire(".roo/rules/00-garde-fous.md"), /jamais par une commande/);
   assert.match(lire(".roo/rules-orchestrateur/01-methode.md"), /jamais aux modes intégrés/);
 });
+
+test("méthode : un lot de code n'est validé que si le projet se construit", () => {
+  assert.match(lire(".roo/rules-orchestrateur/01-methode.md"), /npm run build/);
+  assert.match(lire(".roo/rules-dev-front/01-methode.md"), /package\.json/);
+});
