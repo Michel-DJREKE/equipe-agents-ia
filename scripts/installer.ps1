@@ -53,11 +53,11 @@ Write-Host "Installation de l'équipe d'agents dans $Cible"
 # 2. Journal vierge propre au projet
 Creer-Fichier 'journal/JOURNAL.md' "# Journal des actions des agents`n`nFormat : ``AAAA-MM-JJ HH:MM | agent | action | fichiers | validé par l'utilisateur : oui/non```n`n"
 Creer-Fichier 'journal/DECISIONS.md' "# Décisions`n`nLes décisions les plus récentes en haut (tenu par le Secrétaire général).`n"
-Creer-Fichier 'journal/TACHES.md' "# Tâches`n`n| # | Tâche | Agent | Assignée le | Échéance | Statut |`n|---|---|---|---|---|---|`n"
+Creer-Fichier 'journal/TACHES.md' "# Tâches`n`nNumérotation T-01, T-02… Statuts : à faire, en cours, à valider, terminé, bloqué, annulé.`n`n| # | Tâche | Agent | Assignée le | Échéance | Statut | Origine |`n|---|---|---|---|---|---|---|`n"
 
 # 3. Dossiers des livrables
 'docs/plans', 'docs/specs', 'docs/backlog', 'docs/architecture', 'docs/adr', 'docs/design', 'docs/qa',
-'docs/audits/securite', 'docs/audits/performance', 'docs/audits/seo', 'docs/rapports', 'docs/recherche',
+'docs/audits/securite', 'docs/audits/performance', 'docs/audits/seo', 'docs/rapports', 'docs/rapports/reunions', 'docs/recherche',
 'docs/devops', 'propositions/veille' | ForEach-Object {
   $d = Join-Path $Cible $_
   if (-not (Test-Path $d)) { New-Item -ItemType Directory -Path $d -Force | Out-Null; [IO.File]::WriteAllText((Join-Path $d '.gitkeep'), '', $utf8) }

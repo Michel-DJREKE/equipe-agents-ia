@@ -140,21 +140,42 @@ consignes, donc ralentissent. Installez-en seulement pour un besoin précis.
 
 Vous pouvez aussi appeler un spécialiste directement (ex. mode 🛡️ Expert sécurité : « audite ce projet »).
 
-### Parler à voix haute
-Cliquez dans le champ de saisie de Zoo puis appuyez sur **Win + H** : la dictée Windows (gratuite,
-intégrée) transcrit votre voix. Relisez avant d'envoyer.
+### Parler à voix haute (et écouter les réponses)
+- **Dicter** : cliquez dans le champ de saisie de Zoo puis appuyez sur **Win + H** (Windows) ou
+  deux fois sur **Fn** (macOS). La dictée est gratuite et intégrée au système ; relisez avant
+  d'envoyer.
+- **Écouter** : dans les réglages de l'extension (roue dentée → Notifications), activez
+  **« Enable text-to-speech »** : les réponses des agents sont lues à voix haute. Dites à
+  l'Orchestrateur « j'écoute » pour qu'il réponde en phrases courtes, sans tableau.
 
 ### La salle de réunion
-Écrivez à l'Orchestrateur : `réunion : <sujet>`. Par exemple :
+Écrivez ou dictez à l'Orchestrateur : `réunion : <sujet>`. Par exemple :
 > réunion : faut-il passer le site ada-consulting-africa de Vite à Next.js ?
 
 1. Il propose 2 à 4 participants ; vous en ajoutez ou en retirez.
-2. Tour de table : chaque agent donne son avis, son accord ou son désaccord et les risques,
-   en réagissant aux avis précédents (ils parlent l'un après l'autre, pas en même temps).
+2. Tour de table : chaque agent donne son avis, sa position (d'accord / réserves / contre) et le
+   risque principal, en réagissant aux avis précédents. Vous pouvez intervenir à tout moment
+   (« et le designer ? »). En réunion, aucun agent ne modifie de fichier.
 3. Il présente un tableau des avis, les consensus, les désaccords et sa recommandation.
-4. **Vous tranchez**, et vous assignez ou réassignez les tâches (« donne ça au dev-back »).
-5. Le Secrétaire général consigne tout dans `journal/DECISIONS.md` et `journal/TACHES.md`.
-6. Rien ne s'exécute avant votre « go ».
+4. **Vous tranchez** : « je décide : … ».
+5. Il propose des tâches numérotées (T-01, T-02…) ; vous les réassignez si besoin.
+6. Le Secrétaire général consigne tout : décision dans `journal/DECISIONS.md`, tâches dans
+   `journal/TACHES.md`, compte rendu complet dans `docs/rapports/reunions/`.
+7. Rien ne s'exécute avant votre « go ».
+
+| Vous dites | Effet |
+|---|---|
+| `réunion : <sujet>` | réunion complète |
+| `réunion express : <sujet>` | un seul tour, 2 agents, synthèse courte |
+| `avis de <agent> sur <sujet>` | un seul avis, sans modification |
+| `je décide : …` | décision enregistrée, tâches proposées |
+| `assigne <tâche> à <agent>` | tâche créée, pas encore lancée |
+| `go T-03` ou `lance les tâches` | exécution |
+| `où en est-on ?` | résumé des tâches |
+| `T-03 terminée` / `bloquée` / `annulée` | statut mis à jour |
+| `point d'avancement` | rapport dans `docs/rapports/` |
+
+Une tâche finie passe à « à valider » ; **vous seul** la passez à « terminé ».
 
 ### Les documents de suivi
 | Fichier | Contenu | Tenu par |
@@ -163,6 +184,7 @@ intégrée) transcrit votre voix. Relisez avant d'envoyer.
 | `journal/DECISIONS.md` | registre des réunions et décisions | Secrétaire |
 | `journal/TACHES.md` | tâches assignées et leur statut | Secrétaire |
 | `docs/rapports/` | rapports d'avancement, courriers, synthèses | Secrétaire |
+| `docs/rapports/reunions/` | comptes rendus complets des réunions | Secrétaire |
 | `propositions/veille/` | mises à jour des agents proposées par le Veilleur | Veilleur |
 
 Demandez par exemple au Secrétaire : « fais le rapport d'avancement de la semaine ».
@@ -273,7 +295,7 @@ l'Orchestrateur a délégué au Rédacteur, à l'Expert sécurité puis au Secr�
 ```
 node --test scripts/tests/config.test.mjs
 ```
-62 vérifications : 17 modes valides, 17 skills conformes, fichiers de méthode présents, droits d'écriture de chaque
+63 vérifications : 17 modes valides, 17 skills conformes, fichiers de méthode présents, droits d'écriture de chaque
 agent (ce qu'il peut et ne peut pas modifier), workflows GitHub valides, aucun secret en clair.
 
 ---

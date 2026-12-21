@@ -40,10 +40,10 @@ for f in .roomodes .roo .rooignore AGENTS-GUIDE.md; do copier "$f"; done
 
 creer journal/JOURNAL.md $'# Journal des actions des agents\n\nFormat : `AAAA-MM-JJ HH:MM | agent | action | fichiers | validé par l\'utilisateur : oui/non`\n\n'
 creer journal/DECISIONS.md $'# Décisions\n\nLes décisions les plus récentes en haut (tenu par le Secrétaire général).\n'
-creer journal/TACHES.md $'# Tâches\n\n| # | Tâche | Agent | Assignée le | Échéance | Statut |\n|---|---|---|---|---|---|\n'
+creer journal/TACHES.md $'# Tâches\n\nNumérotation T-01, T-02… Statuts : à faire, en cours, à valider, terminé, bloqué, annulé.\n\n| # | Tâche | Agent | Assignée le | Échéance | Statut | Origine |\n|---|---|---|---|---|---|---|\n'
 
 for d in docs/plans docs/specs docs/backlog docs/architecture docs/adr docs/design docs/qa \
-         docs/audits/securite docs/audits/performance docs/audits/seo docs/rapports docs/recherche \
+         docs/audits/securite docs/audits/performance docs/audits/seo docs/rapports docs/rapports/reunions docs/recherche \
          docs/devops propositions/veille; do
   [ -d "$CIBLE/$d" ] || { mkdir -p "$CIBLE/$d"; : > "$CIBLE/$d/.gitkeep"; }
 done

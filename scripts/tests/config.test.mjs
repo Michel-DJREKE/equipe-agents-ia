@@ -204,3 +204,14 @@ test("méthode : un lot de code n'est validé que si le projet se construit", ()
   assert.match(lire(".roo/rules-orchestrateur/01-methode.md"), /npm run build/);
   assert.match(lire(".roo/rules-dev-front/01-methode.md"), /package\.json/);
 });
+
+test("salle de réunion : voix, décision de l'utilisateur, tâches numérotées, registre", () => {
+  const salle = lire(".roo/rules-orchestrateur/02-salle-de-reunion.md");
+  for (const m of [/Win\+H/, /synthèse vocale/, /NE MODIFIE AUCUN FICHIER/, /l'utilisateur tranche/,
+    /go/, /DECISIONS\.md/, /TACHES\.md/, /docs\/rapports\/reunions/]) assert.match(salle, m);
+  const skill = lire(".roo/skills/compte-rendu-reunion/SKILL.md");
+  assert.match(skill, /T-xx/);
+  assert.match(skill, /à valider/);
+  assert.match(lire("journal/TACHES.md"), /\| # \| Tâche \| Agent \| Assignée le \| Échéance \| Statut \| Origine \|/);
+  assert.match(lire(".roomodes"), /docs\[\\\\\/\]rapports/);
+});
