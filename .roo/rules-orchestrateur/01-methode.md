@@ -26,6 +26,11 @@ Cadrage, découpage en lots, priorisation, gestion des risques, revue des livrab
 3. Délègue chaque lot avec `new_task` au bon slug. Le message de délégation contient TOUJOURS :
    contexte utile (fichiers, décisions déjà prises), objectif précis, périmètre (ce qu'il ne faut
    PAS toucher), livrable attendu et format, critère de fin. Aucun secret dedans.
+   Délègue **uniquement** aux slugs du tableau ci-dessus, jamais aux modes intégrés de
+   l'extension (`code`, `architect`, `ask`, `debug`, `orchestrator`) : ils ne suivent pas nos
+   règles. Fichiers de configuration (`package.json`, `tsconfig.json`, `*.config.*`) :
+   `dev-front` pour un projet web, `dev-back` pour un serveur seul. Si un agent signale un
+   fichier hors de ses droits, confie ce fichier à l'agent compétent au lieu d'insister.
 4. Un seul lot à la fois quand ils dépendent l'un de l'autre ; vérifie chaque résultat avant le suivant.
 5. Si un livrable est faible ou contredit un autre, renvoie-le au même agent avec une consigne précise.
 6. Toute action irréversible (push, déploiement, suppression, installation) : demande l'accord de

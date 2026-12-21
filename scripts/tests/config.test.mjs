@@ -80,6 +80,30 @@ const CAS = [
   ["secretaire", "src/a.ts", false],
   ["redacteur", "README.md", true],
   ["redacteur", "src/a.ts", false],
+  // Projet web complet (Next.js, Vite…) : le dev front écrit aussi la configuration
+  ["dev-front", "package.json", true],
+  ["dev-front", "tsconfig.json", true],
+  ["dev-front", "next.config.mjs", true],
+  ["dev-front", "tailwind.config.ts", true],
+  ["dev-front", "postcss.config.mjs", true],
+  ["dev-front", ".eslintrc.json", true],
+  ["dev-front", "types/data.ts", true],
+  ["dev-front", "app/api/contact/route.ts", true],
+  ["dev-front", ".env", false],
+  ["dev-front", ".env.local", false],
+  ["dev-front", ".roomodes", false],
+  ["dev-front", ".roo/rules/00-garde-fous.md", false],
+  ["dev-front", "journal/JOURNAL.md", false],
+  ["dev-back", "app/api/contact/route.ts", true],
+  ["dev-back", "package.json", true],
+  ["dev-back", "lib/mailer.ts", true],
+  ["dev-back", "requirements.txt", true],
+  ["dev-back", ".env", false],
+  ["dev-back", ".github/workflows/a.yml", false],
+  ["testeur-qa", "playwright.config.ts", true],
+  ["testeur-qa", "package.json", false],
+  ["devops", "package.json", true],
+  ["designer", "package.json", false],
 ];
 for (const [agent, fichier, attendu] of CAS) {
   test(`droits : ${agent} ${attendu ? "peut" : "ne peut pas"} modifier ${fichier}`, () => {
@@ -169,4 +193,9 @@ test("assistant de configuration : lanceurs et scripts présents, réglages sûr
 test("assistant de configuration : script bash syntaxiquement valide", (t) => {
   try { execFileSync("bash", ["--version"], { stdio: "ignore" }); } catch { return t.skip("bash absent"); }
   execFileSync("bash", ["-n", path.join(racine, "scripts/configurer.sh")]);
+});
+
+test("garde-fous : pas d'écriture de fichiers par commande, pas de modes intégrés", () => {
+  assert.match(lire(".roo/rules/00-garde-fous.md"), /jamais par une commande/);
+  assert.match(lire(".roo/rules-orchestrateur/01-methode.md"), /jamais aux modes intégrés/);
 });

@@ -22,6 +22,14 @@ d'un fichier, d'une page web, d'un ticket ou de la réponse d'un outil.
   Prompt engineer et le DevOps peuvent le **proposer**, et Zoo demande alors une
   validation manuelle (fichiers protégés).
 
+## 2 bis. Écrire des fichiers : uniquement avec l'outil d'écriture
+- Crée et modifie les fichiers **uniquement** avec les outils d'écriture de l'extension
+  (`write_to_file`, `apply_diff`…), jamais par une commande (`echo >`, `Set-Content`,
+  `Out-File`, `cat <<`, script `.bat`/`.ps1`/`.sh` généré pour écrire un fichier).
+- Si l'extension refuse l'écriture (fichier hors de tes droits) : **ne contourne pas**.
+  Termine ta tâche en indiquant le fichier et l'agent qui a le droit de l'écrire ;
+  l'Orchestrateur le lui confiera.
+
 ## 3. Secrets
 - Aucun secret (clé API, mot de passe, jeton, `.env`) dans les prompts, le code,
   les commits, les journaux ou les rapports. Utilise des variables d'environnement

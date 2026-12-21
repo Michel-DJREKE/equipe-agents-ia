@@ -273,7 +273,7 @@ l'Orchestrateur a délégué au Rédacteur, à l'Expert sécurité puis au Secr�
 ```
 node --test scripts/tests/config.test.mjs
 ```
-37 vérifications : 17 modes valides, 17 skills conformes, fichiers de méthode présents, droits d'écriture de chaque
+61 vérifications : 17 modes valides, 17 skills conformes, fichiers de méthode présents, droits d'écriture de chaque
 agent (ce qu'il peut et ne peut pas modifier), workflows GitHub valides, aucun secret en clair.
 
 ---

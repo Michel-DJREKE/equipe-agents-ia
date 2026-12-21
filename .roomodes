@@ -140,7 +140,7 @@ customModes:
       - command
       - browser
       - - edit
-        - fileRegex: '(^|[\\/])(src|app|pages|components|public|styles|lib|hooks)[\\/].*|.*\.(html|css|scss|tsx|jsx|vue|svelte)$'
+        - fileRegex: '(^|[\\/])(src|app|pages|components|public|styles|lib|hooks|types|utils|store|stores|context|contexts|assets|data|locales|i18n|constants|config)[\\/].*|.*\.(html|css|scss|tsx|jsx|vue|svelte|astro)$|(^|[\\/])(package(-lock)?\.json|pnpm-lock\.yaml|yarn\.lock|[jt]sconfig[\w.-]*\.json|(next|vite|nuxt|svelte|astro|tailwind|postcss|eslint|prettier)\.config\.[cm]?[jt]s|\.eslintrc[\w.]*|\.prettierrc[\w.]*|components\.json|next-env\.d\.ts|middleware\.[jt]s|\.nvmrc|\.node-version)$'
           description: Code front-end
 
   - slug: dev-back
@@ -155,7 +155,7 @@ customModes:
       - read
       - command
       - - edit
-        - fileRegex: '(^|[\\/])(server|backend|api|src[\\/](server|api|lib|services)|functions|supabase[\\/]functions)[\\/].*|.*\.(py|php|go)$'
+        - fileRegex: '(^|[\\/])(server|backend|api|src[\\/](server|api|lib|services)|functions|supabase[\\/]functions|lib|types|utils|services|middleware|config)[\\/].*|.*\.(py|php|go)$|(^|[\\/])(package(-lock)?\.json|pnpm-lock\.yaml|yarn\.lock|[jt]sconfig[\w.-]*\.json|(next|vite|nuxt|svelte|astro|tailwind|postcss|eslint|prettier)\.config\.[cm]?[jt]s|\.eslintrc[\w.]*|\.prettierrc[\w.]*|components\.json|next-env\.d\.ts|middleware\.[jt]s|\.nvmrc|\.node-version|requirements\.txt|pyproject\.toml|composer\.json|go\.(mod|sum))$'
           description: Code back-end
 
   - slug: expert-bdd
@@ -187,7 +187,7 @@ customModes:
       - command
       - browser
       - - edit
-        - fileRegex: '(^|[\\/])(tests?|__tests__|e2e|cypress|playwright)[\\/].*|.*\.(test|spec)\.[a-z]+$|(^|[\\/])docs[\\/]qa[\\/].*\.md$'
+        - fileRegex: '(^|[\\/])(tests?|__tests__|e2e|cypress|playwright)[\\/].*|.*\.(test|spec)\.[a-z]+$|(^|[\\/])docs[\\/]qa[\\/].*\.md$|(^|[\\/])(playwright|vitest|jest|cypress)\.config\.[cm]?[jt]s$'
           description: Tests et rapports QA
 
   - slug: expert-securite
@@ -251,7 +251,7 @@ customModes:
       - read
       - command
       - - edit
-        - fileRegex: '(^|[\\/])(\.github[\\/].*\.ya?ml|Dockerfile|docker-compose.*\.ya?ml|vercel\.json|netlify\.toml|\.env\.example|docs[\\/]devops[\\/].*\.md)$'
+        - fileRegex: '(^|[\\/])(\.github[\\/].*\.ya?ml|Dockerfile|docker-compose.*\.ya?ml|vercel\.json|netlify\.toml|\.env\.example|package\.json|\.nvmrc|\.node-version|docs[\\/]devops[\\/].*\.md)$'
           description: CI/CD et configuration d'hébergement (pas de .env réel)
 
   - slug: redacteur

@@ -16,7 +16,7 @@ Vous validez les étapes importantes.
   aucun déploiement, suppression ou commande sans votre accord, aucun secret dans le dépôt.
 - **Traçable** : journal des actions, registre des décisions, liste des tâches.
 - **Configuration en un double-clic** : un assistant installe, branche vos clés et teste l'équipe.
-- **Testé** : 37 tests automatiques vérifient agents, droits, skills, workflows et assistant.
+- **Testé** : 61 tests automatiques vérifient agents, droits, skills, workflows et assistant.
 
 ---
 
@@ -178,7 +178,7 @@ GitHub — ajoute les audits automatiques. **Il n'écrase aucun fichier existant
 npm install
 npm test
 ```
-Résultat attendu : `# fail 0` (37 tests ; celui du script bash est ignoré si bash est absent).
+Résultat attendu : `# fail 0` (61 tests ; celui du script bash est ignoré si bash est absent).
 
 ---
 
